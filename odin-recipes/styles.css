@@ -1,0 +1,15 @@
+* {
+  background-color: yellow;
+}
+
+div {
+  font-size: 48px;
+  font-weight: 500;
+}
+
+#Ingredients {
+  color: red;
+}
+#Directions {
+  color: green;
+}
