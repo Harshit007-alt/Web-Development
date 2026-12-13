@@ -1,0 +1,40 @@
+aside {
+  width: 40%;
+  padding-right: 0.5rem;
+  margin-right: 0.8rem;
+  float: left;
+  box-shadow: inset 5px 5px 5px 5px #29627e;
+  font-style: italic;
+  color: #29627e;
+}
+
+aside > figure {
+  margin: 0.8rem;
+}
+
+.nasa-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px 0;
+  gap: 12px;
+}
+
+.nasa-header h1 {
+  margin: 0;
+  font-size: 36px;
+}
+
+.nasa-header img {
+  display: block;
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+}
+
+.nasa-header strong {
+  font-size: 16px;
+  letter-spacing: 1px;
+}
