@@ -1,0 +1,1891 @@
+/* 1. DESIGN TOKENS: shared values keep the interface consistent. */
+:root {
+  color-scheme: dark;
+  --bg-page: #101114;
+  --bg-sidebar: #131418;
+  --bg-card: #191a20;
+  --text-primary: #f4f4f5;
+  --text-secondary: #aaaab7;
+  --accent: #b7a0ff;
+  --border: #2c2d35;
+  --radius: 12px;
+  --sidebar-width: 240px;
+  --bg-code-window: #19171f;
+  --bg-code-toolbar: #19171f;
+  --bg-code-caption: #302638;
+  --bg-tag: #27222f;
+  --bg-note: #26202f;
+
+  --border-code: #594469;
+  --border-note: #493a58;
+  --border-tag: #40374b;
+
+  --text-code: #e3daed;
+  --text-code-toolbar: #b8a9c8;
+  --text-code-comment: #ab9bb9;
+  --text-code-tag: #c6a6f5;
+  --text-code-value: #a7d4b4;
+  --text-caption: #d2b9f7;
+  --text-tag: #d0c6dd;
+}
+:root:has(#theme-toggle:checked) {
+  --bg-hover: #eeeaf6;
+  --bg-code: #f0edf5;
+  --bg-button-secondary: #eeeaf6;
+  /* Light theme: component-specific tokens */
+  --bg-code-window: #f0edf5;
+  --bg-code-toolbar: #e8e3ef;
+  --bg-code-caption: #e9e0f5;
+  --bg-tag: #f0edf7;
+  --bg-note: #f3effa;
+
+  --border-code: #c9b8df;
+  --border-note: #d4c4e8;
+  --border-tag: #d8cce8;
+
+  --text-code: #30283d;
+  --text-code-toolbar: #61516f;
+  --text-code-comment: #88769b;
+  --text-code-tag: #7950b5;
+  --text-code-value: #347b55;
+  --text-caption: #65428c;
+  --text-tag: #51445f;
+}
+/* 2. RESET: declared widths include padding and borders. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1,
+h2 {
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.05em;
+}
+
+h2 {
+  font-size: 1.5rem;
+  letter-spacing: -0.025em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Keep an obvious focus indicator for keyboard navigation. */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 5px;
+}
+
+.accent {
+  color: var(--accent);
+}
+
+.muted {
+  color: var(--text-secondary);
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #1d142f;
+  transform: translateY(-160%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* 3. SIDEBAR: fixed positioning removes it from normal document flow. */
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--sidebar-width);
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.5rem;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+
+.brand-icon {
+  padding: 8px;
+  border-radius: 8px;
+  background: #292333;
+  color: var(--accent);
+  font-family: monospace;
+  font-size: 1.1rem;
+}
+
+.nav-label,
+.eyebrow {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.nav-label {
+  margin: 40px 12px 12px;
+}
+
+.navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.navigation a {
+  padding: 12px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+}
+
+.navigation a:hover,
+.navigation a:focus-visible {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+/* Auto margin consumes free vertical space in this flex column. */
+.profile {
+  margin-top: auto;
+  padding-top: 32px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #3b334a;
+  color: #ddcfff;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.profile-name {
+  font-weight: 600;
+}
+
+.profile-role {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+/* 4. WORKSPACE: reserve the space occupied by the fixed sidebar. */
+.workspace {
+  margin-left: var(--sidebar-width);
+  min-width: 0;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 20px 32px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.875rem;
+}
+
+.contact-link {
+  padding: 8px 0;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.main-content {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 32px;
+}
+
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  margin-bottom: 10px;
+}
+
+.badge {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+/* One reusable surface for all sections; content comes in later commits. */
+.panel {
+  margin-bottom: 20px;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  scroll-margin-top: 24px;
+}
+
+.panel > h2 {
+  margin-bottom: 12px;
+}
+
+.panel > p:not(.eyebrow) {
+  color: var(--text-secondary);
+}
+
+/* :target identifies the section selected by an anchor link. */
+.panel:target {
+  border-color: var(--accent);
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding-top: 12px;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+/* 5. BASIC MOBILE LAYOUT: put the sidebar back into normal flow. */
+@media (max-width: 760px) {
+  .sidebar {
+    position: static;
+    width: auto;
+    padding: 20px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-label {
+    margin: 24px 0 10px;
+  }
+
+  .navigation {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .profile {
+    display: none;
+  }
+
+  .workspace {
+    margin-left: 0;
+  }
+
+  .topbar {
+    padding: 16px 20px;
+  }
+
+  .main-content {
+    padding: 24px 20px;
+  }
+
+  .panel {
+    padding: 22px;
+  }
+}
+
+/* =========================================================
+   COMMIT 2: HERO AND STATISTICS
+   ========================================================= */
+
+/* HERO: two columns for the introduction and illustration. */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 32px;
+  padding: clamp(24px, 3vw, 44px);
+  border-color: #483954;
+  background:
+    radial-gradient(ellipse at top right, #352743, transparent 65%),
+    var(--bg-card);
+}
+
+/* Allow grid children to shrink without forcing overflow. */
+.hero-copy,
+.hero-art {
+  min-width: 0;
+}
+
+/* Availability text communicates the status alongside the dot. */
+.availability {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #b5dccd;
+  font-size: 0.875rem;
+}
+
+.availability > span {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #9bdec5;
+  box-shadow: 0 0 0 4px rgb(155 222 197 / 10%);
+}
+
+.hero h2 {
+  margin-block: 20px;
+  font-size: clamp(2rem, 3.5vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+
+.hero-description {
+  max-width: 46ch;
+  color: var(--text-secondary);
+}
+
+/* Flexbox arranges the navigation links in a wrapping row. */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+/* These look like buttons but remain anchors for navigation. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.button-primary {
+  background: var(--accent);
+  color: #1d142f;
+}
+
+.button-primary:hover {
+  background: #cbb9ff;
+}
+
+.button-secondary {
+  background: var(--bg-button-secondary);
+  border-color: #574965;
+}
+
+.button-secondary:hover {
+  background: #332b3e;
+  border-color: var(--accent);
+}
+
+.hero-note {
+  margin-top: 24px;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+/* CODE ILLUSTRATION */
+
+/* Establish the positioning reference for the caption. */
+.hero-art {
+  position: relative;
+  padding: 12px 8px 28px;
+}
+
+.code-window {
+  border: 1px solid #594469;
+  border-radius: 12px;
+  background: var(--bg-code);
+  box-shadow: 0 20px 40px rgb(0 0 0 / 20%);
+  transform: rotate(-2deg);
+}
+
+.code-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid #383040;
+  color: #b8a9c8;
+  font: 0.75rem/1.5 monospace;
+}
+
+.window-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.window-dots > span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ad95bf;
+}
+
+/* Preserve indentation while allowing long lines to wrap. */
+.code-content {
+  margin: 0;
+  padding: 22px 18px;
+  color: #e3daed;
+  font: 0.875rem/1.9 monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.code-content code {
+  font: inherit;
+}
+
+.code-comment {
+  color: #ab9bb9;
+}
+
+.code-tag {
+  color: #c6a6f5;
+}
+
+.code-value {
+  color: #a7d4b4;
+}
+
+.art-caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 8px 12px;
+  border: 1px solid #624975;
+  border-radius: 7px;
+  background: #302638;
+  color: #d2b9f7;
+  font-size: 0.75rem;
+}
+
+/* STATISTICS */
+
+.statistics {
+  margin-block: 28px;
+  scroll-margin-top: 24px;
+}
+
+.stats-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+}
+
+.stats-heading h2 {
+  font-size: 1.25rem;
+}
+
+.stats-heading p {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+/* Four equal columns; gap owns the spacing between cards. */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+
+/* Override the bottom margin inherited from .panel. */
+.stat-card {
+  margin: 0;
+  padding: 22px;
+}
+
+.stat-card dt {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+/* Remove the browser's default description indentation. */
+.stat-card dd {
+  margin: 0;
+}
+
+.stat-card .stat-value {
+  margin-block: 12px 6px;
+  font-size: 2.5rem;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+
+.stat-value > span {
+  margin-left: 3px;
+  color: var(--accent);
+  font-size: 1.5rem;
+}
+
+.stat-description {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+/* RESPONSIVE HERO AND STATISTICS */
+
+/* Stack the hero and switch statistics to two columns. */
+@media (max-width: 1100px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-art {
+    width: 100%;
+    max-width: 480px;
+    justify-self: center;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* On narrow screens, use one column and vertical buttons. */
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .code-window {
+    transform: none;
+  }
+
+  .hero-art {
+    padding-inline: 0;
+  }
+
+  .code-content {
+    padding: 16px 12px;
+  }
+}
+
+/* =========================================================
+   COMMIT 3: FEATURED PROJECTS
+   ========================================================= */
+
+.projects {
+  margin-block: 32px;
+  scroll-margin-top: 24px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-bottom: 20px;
+}
+
+.section-meta {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+/* Opening one card should not stretch neighboring cards. */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 20px;
+}
+
+/*
+  Override .panel spacing.
+  The image reaches the card edges; .project-body owns padding.
+*/
+.project-card {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.project-card:hover,
+.project-card:focus-within {
+  border-color: #8f77ad;
+}
+
+/* Consistent preview proportions, with rounded top corners. */
+.project-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-bottom: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+}
+
+.project-body {
+  padding: 22px;
+}
+
+.project-category {
+  margin-bottom: 8px;
+  color: var(--accent);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+}
+
+.project-body h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+
+.project-description {
+  margin-block: 12px 18px;
+  color: var(--text-secondary);
+}
+
+/* Technology tags are descriptive labels, not buttons. */
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-tags li {
+  padding: 4px 9px;
+  border: 1px solid #40374b;
+  border-radius: 6px;
+  background: #27222f;
+  color: #d0c6dd;
+  font-size: 0.875rem;
+}
+
+/* Native expandable project information. */
+.project-details {
+  margin-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.project-details summary {
+  padding-block: 14px;
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Preserve the native disclosure marker. */
+.project-details summary::marker {
+  color: var(--accent);
+}
+
+.project-details summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* The browser adds the open attribute when expanded. */
+.project-details[open] summary {
+  border-bottom: 1px solid var(--border);
+}
+
+.project-notes {
+  padding-top: 14px;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+/* Space paragraphs only when another paragraph precedes them. */
+.project-notes p + p {
+  margin-top: 12px;
+}
+
+.project-notes strong {
+  color: var(--text-primary);
+}
+
+.project-disclaimer {
+  padding-top: 12px;
+  border-top: 1px dashed #494151;
+}
+
+/* Three columns become two as available space decreases. */
+@media (max-width: 1200px) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Use one column on narrower layouts. */
+@media (max-width: 900px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   COMMIT 4: SKILLS AND ACTIVITY
+   ========================================================= */
+
+/* Two independent panels, displayed side by side. */
+.skills-activity-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px;
+  margin-block: 32px;
+}
+
+/* Grid gap replaces the margin inherited from .panel. */
+.detail-panel {
+  min-width: 0;
+  margin: 0;
+}
+
+.detail-intro {
+  margin-bottom: 20px;
+  color: var(--text-secondary);
+}
+
+.skills-note {
+  margin-bottom: 24px;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+/* SKILLS */
+
+.skill-list {
+  display: grid;
+  gap: 22px;
+}
+
+.skill-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 0.875rem;
+}
+
+.skill-heading label {
+  min-width: 0;
+}
+
+.skill-heading > span {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+}
+
+/* Native meters expose values to assistive technology. */
+.skill-item meter {
+  display: block;
+  width: 100%;
+  height: 10px;
+  border: 0;
+  border-radius: 999px;
+  background: #303039;
+}
+
+/* Chrome, Edge, and Safari: meter track. */
+.skill-item meter::-webkit-meter-bar {
+  height: 10px;
+  border: 0;
+  border-radius: 999px;
+  background: #303039;
+}
+
+/* Chrome, Edge, and Safari: filled portion. */
+.skill-item meter::-webkit-meter-optimum-value {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8f77d0, #b7a0ff);
+}
+
+/* Firefox: filled portion. Keep this rule separate. */
+.skill-item meter::-moz-meter-bar {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8f77d0, #b7a0ff);
+}
+
+/* TOOLKIT BADGES */
+
+.toolkit {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.toolkit h3 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.tool-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tool-tags li {
+  padding: 4px 10px;
+  border: 1px solid #40374b;
+  border-radius: 6px;
+  background: #27222f;
+  color: #d0c6dd;
+  font-size: 0.875rem;
+}
+
+/* ACTIVITY TIMELINE */
+
+.activity-timeline {
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A fixed marker column and a flexible text column. */
+.activity-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 14px;
+  padding-bottom: 26px;
+}
+
+.activity-item:last-child {
+  padding-bottom: 0;
+}
+
+/* Connect each marker to the next, except for the final item. */
+.activity-item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 32px;
+  bottom: 0;
+  left: 15px;
+  width: 2px;
+  background: #494151;
+}
+
+.activity-marker {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 0.875rem;
+}
+
+.marker-purple {
+  color: #c5aaff;
+  background: #30283f;
+}
+
+.marker-green {
+  color: #a7dfcf;
+  background: #223a34;
+}
+
+.marker-peach {
+  color: #edb9a3;
+  background: #3d2e29;
+}
+
+.activity-content h3 {
+  margin: 3px 0 8px;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.activity-content p {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.activity-content time {
+  display: block;
+  margin-top: 8px;
+  color: #b5a5c8;
+  font-size: 0.875rem;
+}
+
+/* LEARNING NOTE */
+
+.learning-note {
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid #493a58;
+  border-radius: 8px;
+  background: #26202f;
+}
+
+.learning-note > p:last-child {
+  color: #d8c8ef;
+  font-size: 0.875rem;
+}
+
+/* Stack the panels when two columns would become cramped. */
+@media (max-width: 1100px) {
+  .skills-activity-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   COMMIT 5: CONTACT FORM AND FOOTER
+   ========================================================= */
+
+/* CONTACT LAYOUT */
+
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: 32px;
+  padding: clamp(24px, 3vw, 40px);
+}
+
+.contact-copy,
+.contact-form {
+  min-width: 0;
+}
+
+.contact-copy h2 {
+  margin-bottom: 20px;
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+.contact-description {
+  max-width: 42ch;
+  color: var(--text-secondary);
+}
+
+.contact-note {
+  margin-top: 28px;
+  padding: 18px;
+  border: 1px solid #493a58;
+  border-radius: 8px;
+  background: #26202f;
+}
+
+.contact-note h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.contact-note p,
+.form-requirements {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+/* FORM STRUCTURE */
+
+.contact-form {
+  display: grid;
+  gap: 20px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.form-field {
+  min-width: 0;
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.form-field label span {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+/* Scope these styles to the contact form's controls. */
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 11px 12px;
+  border: 1px solid #53505f;
+  border-radius: 7px;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: #aaa6b5;
+  opacity: 1;
+}
+
+.contact-form select {
+  cursor: pointer;
+}
+
+.contact-form textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+/* CONTROL STATES */
+
+.contact-form input:hover,
+.contact-form select:hover,
+.contact-form textarea:hover {
+  border-color: #9682ac;
+}
+
+/* Keep the global :focus-visible outline from commit 1. */
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  border-color: var(--accent);
+}
+
+/*
+  Enhance invalid fields after interaction.
+  Native browser validation still handles the error messages.
+*/
+.contact-form input:user-invalid,
+.contact-form textarea:user-invalid {
+  border-color: #f1a6b3;
+}
+
+.field-help {
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+/* SUBMIT ROW */
+
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.form-actions p {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+/* Native buttons do not automatically inherit the page font. */
+.contact-form button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* DEMO NOTICE */
+
+/* Hidden until the URL fragment points to #form-preview. */
+.form-notice {
+  display: none;
+  grid-column: 1 / -1;
+  padding: 20px;
+  border: 1px solid #759e89;
+  border-radius: 8px;
+  background: #21372d;
+  color: #deeee4;
+  scroll-margin-top: 24px;
+}
+
+.form-notice:target {
+  display: block;
+}
+
+.form-notice h3 {
+  margin: 0 0 10px;
+  font-size: 1.125rem;
+}
+
+.form-notice a {
+  display: inline-block;
+  margin-top: 12px;
+  padding-block: 8px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* FOOTER: extend the layout introduced in commit 1. */
+.footer {
+  align-items: center;
+  margin-top: 28px;
+  padding-block: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.footer-credit {
+  margin-bottom: 4px;
+  color: var(--text-primary);
+}
+
+.footer-link {
+  padding-block: 10px;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* RESPONSIVE CONTACT AND FOOTER */
+
+@media (max-width: 1100px) {
+  .contact {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* =========================================================
+   COMMIT 6: RESPONSIVE REFINEMENT
+
+   Keep this block after commits 1–5.
+   Later rules refine earlier layouts through the cascade.
+   ========================================================= */
+
+/* Shared spacing grows smoothly within sensible limits. */
+:root {
+  --page-gutter: clamp(16px, 2.5vw, 40px);
+  --card-gutter: clamp(20px, 2vw, 28px);
+  --layout-gap: clamp(16px, 2vw, 24px);
+}
+
+/* Align the header and page content to consistent edges. */
+.topbar {
+  padding-inline: var(--page-gutter);
+}
+
+.main-content {
+  width: 100%;
+  max-width: 1280px;
+  padding: var(--page-gutter);
+}
+
+/* Allow children to shrink instead of widening their containers. */
+.page-heading > *,
+.section-heading > *,
+.stats-heading > *,
+.topbar > *,
+.footer > *,
+.activity-content {
+  min-width: 0;
+}
+
+/* Wrap unusually long text instead of creating horizontal overflow. */
+.main-content h1,
+.main-content h2,
+.main-content h3,
+.main-content p,
+.project-tags li,
+.tool-tags li,
+.skill-heading label,
+.form-field label,
+.project-details summary {
+  overflow-wrap: anywhere;
+}
+
+/*
+  Keep sidebar items at their natural height.
+  The existing overflow-y:auto provides scrolling in short windows.
+*/
+.sidebar > * {
+  flex-shrink: 0;
+}
+
+/* WIDE-SCREEN DEFAULTS */
+
+/* Reset the layouts here before applying the breakpoints below. */
+.hero {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--layout-gap);
+  padding: clamp(24px, 3vw, 44px);
+}
+
+.hero-art {
+  width: 100%;
+  max-width: 520px;
+  justify-self: center;
+}
+
+.hero-actions {
+  flex-direction: row;
+}
+
+.stats-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--layout-gap);
+}
+
+.stat-card,
+.project-body,
+.detail-panel {
+  padding: var(--card-gutter);
+}
+
+.project-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--layout-gap);
+}
+
+.skills-activity-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--layout-gap);
+}
+
+.contact {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
+  gap: clamp(24px, 3vw, 40px);
+  padding: clamp(24px, 3vw, 40px);
+}
+
+.form-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* MEDIUM SCREENS */
+
+/*
+  The sidebar leaves less space for paired panels.
+  Stack the larger sections and reduce the card columns.
+*/
+@media (max-width: 1200px) {
+  .hero,
+  .skills-activity-grid,
+  .contact {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid,
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/*
+  Narrow the sidebar only while it remains beside the workspace.
+  The workspace offset uses the same variable automatically.
+*/
+@media (min-width: 761px) and (max-width: 1100px) {
+  :root {
+    --sidebar-width: 200px;
+  }
+
+  .sidebar {
+    padding-inline: 16px;
+  }
+
+  .brand {
+    gap: 8px;
+    font-size: 1.3rem;
+  }
+
+  .profile {
+    gap: 8px;
+  }
+
+  .profile-name,
+  .profile-role {
+    font-size: 0.875rem;
+  }
+}
+
+/* Give projects a full row while the sidebar still takes up space. */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* MOBILE SHELL */
+
+/* Move navigation above the content, back into normal document flow. */
+@media (max-width: 760px) {
+  .sidebar {
+    position: static;
+    width: auto;
+    padding: 20px var(--page-gutter);
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .workspace {
+    margin-left: 0;
+  }
+
+  .navigation {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .navigation a {
+    padding: 10px 12px;
+  }
+
+  .profile {
+    display: none;
+  }
+
+  .page-heading,
+  .section-heading {
+    align-items: flex-start;
+  }
+
+  .hero h2 {
+    font-size: clamp(2rem, 6vw, 2.75rem);
+  }
+
+  .code-window {
+    transform: none;
+  }
+
+  .hero-art {
+    padding-inline: 0;
+  }
+}
+
+/*
+  At 601–760px the sidebar is gone, so two project columns fit again.
+  The max-width:1200px rule above already supplies those columns.
+*/
+
+/* SMALL SCREENS */
+
+@media (max-width: 600px) {
+  .project-grid,
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions,
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+/* NARROW SCREENS */
+
+@media (max-width: 420px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero,
+  .contact {
+    padding: 20px;
+  }
+
+  .code-content {
+    padding: 16px 12px;
+    font-size: 0.8125rem;
+  }
+
+  .activity-item {
+    gap: 10px;
+  }
+}
+
+/* =========================================================
+   COMMIT 7: POLISH, ACCESSIBILITY, AND PRINT
+   Keep this final layer after all responsive rules.
+   ========================================================= */
+
+/* ACCESSIBILITY REFINEMENTS */
+
+/* Stronger boundaries make form controls easier to distinguish. */
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  border-color: #797386;
+}
+
+/* Keep keyboard focus obvious across interactive components. */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* Keep the skip-link destination's outline inside the main area. */
+.main-content:focus-visible {
+  outline-offset: -4px;
+}
+
+/* Preserve native summary behavior with a generous activation area. */
+.project-details summary {
+  min-height: 48px;
+}
+
+/* These sections do not have the shared .panel class. */
+.projects:target,
+.statistics:target {
+  outline: 1px solid var(--accent);
+  outline-offset: 6px;
+  border-radius: var(--radius);
+}
+
+/* MOTION */
+
+/*
+  Enable motion only when the user has not requested reduced motion.
+  Essential content remains visible without animations.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .button {
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      transform 180ms ease;
+  }
+
+  .project-card {
+    transition:
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .navigation a {
+    transition:
+      background-color 180ms ease,
+      color 180ms ease;
+  }
+
+  /* Animate only the decorative artwork, once. */
+  .hero-art {
+    animation: artwork-enter 600ms ease-out both;
+  }
+}
+
+@keyframes artwork-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Decorative hover effects for inputs that support real hovering. */
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover {
+    box-shadow: 0 12px 28px rgb(0 0 0 / 18%);
+  }
+}
+
+/* Button movement additionally respects reduced-motion preferences. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .button:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Explicit reduced-motion behavior. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-art,
+  .button,
+  .project-card,
+  .navigation a {
+    animation: none;
+    transition: none;
+  }
+
+  .button:hover {
+    transform: none;
+  }
+}
+
+/* SYSTEM HIGH-CONTRAST SUPPORT */
+
+/*
+  Respect the user's system palette.
+  Do not force the original decorative colors to remain.
+*/
+@media (forced-colors: active) {
+  .panel,
+  .button,
+  .contact-note,
+  .learning-note,
+  .project-tags li,
+  .tool-tags li,
+  .form-notice {
+    border: 1px solid CanvasText;
+  }
+
+  :focus-visible {
+    outline-color: Highlight;
+  }
+
+  .activity-item:not(:last-child)::before {
+    background: CanvasText;
+  }
+
+  .activity-marker {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* PRINT STYLES */
+
+@media print {
+  /*
+    Print overrides intentionally take priority over the dark theme.
+    These !important declarations are confined to printing.
+  */
+  *,
+  *::before,
+  *::after {
+    background: transparent !important;
+    color: #111 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Hide navigation, decorative artwork, and the practice form. */
+  .sidebar,
+  .topbar,
+  .skip-link,
+  .hero-art,
+  .hero-actions,
+  .contact,
+  .footer-link {
+    display: none !important;
+  }
+
+  .workspace {
+    margin-left: 0;
+  }
+
+  .main-content {
+    max-width: none;
+    padding: 0;
+  }
+
+  /* Stack content to make better use of the printed page. */
+  .hero,
+  .stats-grid,
+  .project-grid,
+  .skills-activity-grid {
+    display: block;
+  }
+
+  .panel {
+    margin-bottom: 16px;
+    border-color: #777;
+    break-inside: avoid;
+  }
+
+  .project-image {
+    max-width: 320px;
+    margin-inline: auto;
+  }
+
+  /* Printed percentages still show each skill's value. */
+  .skill-item meter {
+    display: none;
+  }
+
+  .projects:target,
+  .statistics:target {
+    outline: none;
+  }
+}
+
+/* =========================================================
+   THEME SWITCHER — CSS ONLY
+   ========================================================= */
+
+/* Light theme variables */
+:root:has(#theme-toggle:checked) {
+  color-scheme: light;
+
+  --bg-page: #f5f5f7;
+  --bg-sidebar: #ffffff;
+  --bg-card: #ffffff;
+
+  --text-primary: #18181b;
+  --text-secondary: #626273;
+
+  --accent: #7048d5;
+  --border: #dedee5;
+}
+
+/* Toggle layout */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+/* Visually hide checkbox but preserve keyboard accessibility */
+.theme-toggle input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* Switch track */
+.theme-toggle-track {
+  width: 42px;
+  height: 23px;
+  padding: 3px;
+  border-radius: 20px;
+  background: #494151;
+  transition: background 180ms ease;
+}
+
+/* Switch circle */
+.theme-toggle-track span {
+  display: block;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: white;
+  transition: transform 180ms ease;
+}
+
+/* Checked state */
+.theme-toggle input:checked + .theme-toggle-track {
+  background: var(--accent);
+}
+
+.theme-toggle input:checked + .theme-toggle-track span {
+  transform: translateX(19px);
+}
+
+/* Keyboard focus */
+.theme-toggle input:focus-visible + .theme-toggle-track {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* Change label depending on theme */
+.theme-label-dark {
+  display: none;
+}
+
+:root:has(#theme-toggle:checked) .theme-label-light {
+  display: none;
+}
+
+:root:has(#theme-toggle:checked) .theme-label-dark {
+  display: inline;
+}
+
+/* Use the existing theme variables throughout */
+body {
+  background: var(--bg-page);
+  color: var(--text-primary);
+}
+
+.sidebar {
+  background: var(--bg-sidebar);
+}
+
+.panel {
+  background: var(--bg-card);
+  border-color: var(--border);
+}
+
+.code-window {
+  background: var(--bg-code-window);
+  border-color: var(--border-code);
+}
+
+.code-toolbar {
+  background: var(--bg-code-toolbar);
+  border-color: var(--border-code);
+  color: var(--text-code-toolbar);
+}
+
+.code-content {
+  color: var(--text-code);
+}
+
+.code-comment {
+  color: var(--text-code-comment);
+}
+
+.code-tag {
+  color: var(--text-code-tag);
+}
+
+.code-value {
+  color: var(--text-code-value);
+}
+
+.art-caption {
+  background: var(--bg-code-caption);
+  border-color: var(--border-code);
+  color: var(--text-caption);
+}
+
+/* PROJECT CARDS */
+
+.project-tags li,
+.tool-tags li {
+  background: var(--bg-tag);
+  border-color: var(--border-tag);
+  color: var(--text-tag);
+}
+
+.project-details {
+  border-color: var(--border);
+}
+
+.project-details[open] summary {
+  border-color: var(--border);
+}
+
+.project-disclaimer {
+  border-color: var(--border);
+}
+
+/* CONTACT AND LEARNING NOTES */
+
+.contact-note,
+.learning-note {
+  background: var(--bg-note);
+  border-color: var(--border-note);
+}
+
+.learning-note > p:last-child {
+  color: var(--text-primary);
+}
+
+/* CODE AND PROJECT INTERACTION */
+
+.project-card:hover,
+.project-card:focus-within {
+  border-color: var(--accent);
+}
+
+.project-details summary {
+  color: var(--accent);
+}

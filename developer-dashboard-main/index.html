@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <!-- Make mobile browsers use the actual device width. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta
+      name="description"
+      content="DevSpace — a developer portfolio built with HTML and CSS."
+    />
+    <meta name="color-scheme" content="light dark" />
+
+    <title>DevSpace | Developer Portfolio</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+
+  <body>
+    <!-- Keyboard users can bypass the repeated navigation. -->
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <aside class="sidebar" aria-label="Portfolio sidebar">
+      <a class="brand" href="#overview">
+        <span class="brand-icon" aria-hidden="true">&lt;/&gt;</span>
+        <span>DevSpace<span class="accent">.</span></span>
+      </a>
+
+      <p class="nav-label">WORKSPACE</p>
+
+      <nav class="navigation" aria-label="Main navigation">
+        <a href="#overview">Overview</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#activity">Activity</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="profile">
+        <span class="avatar" aria-hidden="true">LR</span>
+
+        <div>
+          <p class="profile-name">Louise Rocard</p>
+          <p class="profile-role">Frontend developer</p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <p>
+          <span class="muted">Workspace /</span>
+          Portfolio overview
+        </p>
+
+        <label class="theme-toggle">
+          <input type="checkbox" id="theme-toggle" />
+
+          <span class="theme-toggle-track" aria-hidden="true">
+            <span></span>
+          </span>
+
+          <span class="theme-label-light">Light mode</span>
+          <span class="theme-label-dark">Dark mode</span>
+        </label>
+
+        <a class="contact-link" href="#contact">Let's talk</a>
+      </header>
+
+      <!--
+      tabindex="-1" allows the skip link to focus main
+      without adding another stop to the normal Tab sequence.
+    -->
+      <main id="main" class="main-content" tabindex="-1">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">THE DEVELOPER BEHIND THE CODE</p>
+            <h1>My workspace<span class="accent">.</span></h1>
+          </div>
+
+          <span class="badge">Portfolio demo</span>
+        </div>
+
+        <!-- HERO: introduction and decorative code illustration -->
+        <section
+          id="overview"
+          class="panel hero"
+          aria-labelledby="overview-title"
+        >
+          <div class="hero-copy">
+            <p class="availability">
+              <span aria-hidden="true"></span>
+              Open to opportunities
+            </p>
+
+            <h2 id="overview-title">
+              Hey, I'm Alex.<br />
+              I build for <span class="accent">the web.</span>
+            </h2>
+
+            <p class="hero-description">
+              A frontend developer turning complex problems into simple,
+              thoughtful digital experiences. One detail at a time.
+            </p>
+
+            <div class="hero-actions">
+              <a class="button button-primary" href="#projects">
+                Explore my work
+              </a>
+
+              <a class="button button-secondary" href="#contact">
+                Get in touch
+              </a>
+            </div>
+
+            <p class="hero-note">A little creativity. A lot of curiosity.</p>
+          </div>
+
+          <!-- Decorative only: contains no essential information or controls. -->
+          <div class="hero-art" aria-hidden="true">
+            <div class="code-window">
+              <div class="code-toolbar">
+                <span class="window-dots">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </span>
+
+                <span>about-me.html</span>
+              </div>
+
+              <!-- Keep this indentation: pre preserves whitespace. -->
+              <pre
+                class="code-content"
+              ><code><span class="code-comment">&lt;!-- always learning --&gt;</span>
+&lt;<span class="code-tag">developer</span>
+  name=<span class="code-value">"Louise Rocard"</span>
+  focus=<span class="code-value">"frontend"</span>
+  coffee=<span class="code-value">"always"</span>
+&gt;
+  Ideas into experiences
+&lt;/<span class="code-tag">developer</span>&gt;</code></pre>
+            </div>
+
+            <p class="art-caption">&lt;/&gt; Built with curiosity</p>
+          </div>
+        </section>
+
+        <!-- STATISTICS: labels and their associated values -->
+        <section
+          id="statistics"
+          class="statistics"
+          aria-labelledby="statistics-title"
+        >
+          <div class="stats-heading">
+            <h2 id="statistics-title">At a glance</h2>
+            <p>Illustrative portfolio statistics</p>
+          </div>
+
+          <dl class="stats-grid">
+            <div class="panel stat-card">
+              <dt>Projects completed</dt>
+              <dd class="stat-value">12<span>+</span></dd>
+              <dd class="stat-description">Ideas brought to life</dd>
+            </div>
+
+            <div class="panel stat-card">
+              <dt>Technologies explored</dt>
+              <dd class="stat-value">08</dd>
+              <dd class="stat-description">And always learning</dd>
+            </div>
+
+            <div class="panel stat-card">
+              <dt>Years of learning</dt>
+              <dd class="stat-value">03<span>+</span></dd>
+              <dd class="stat-description">Progress, every day</dd>
+            </div>
+
+            <div class="panel stat-card">
+              <dt>Open source contributions</dt>
+              <dd class="stat-value">24</dd>
+              <dd class="stat-description">Better, together</dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- FEATURED PROJECTS -->
+        <section
+          id="projects"
+          class="projects"
+          aria-labelledby="projects-title"
+        >
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">SELECTED WORK</p>
+              <h2 id="projects-title">Built with purpose</h2>
+            </div>
+
+            <p class="section-meta">03 illustrative projects</p>
+          </div>
+
+          <div class="project-grid">
+            <!-- PROJECT 1 -->
+            <article class="panel project-card" aria-labelledby="orbit-title">
+              <img
+                class="project-image"
+                src="assets/images/orbit.svg"
+                alt="Orbit dashboard concept with summary metrics and a purple growth chart."
+                width="640"
+                height="360"
+                loading="lazy"
+              />
+
+              <div class="project-body">
+                <p class="project-category">DASHBOARD</p>
+                <h3 id="orbit-title">Orbit Analytics</h3>
+
+                <p class="project-description">
+                  A calmer home for the numbers that matter. A responsive
+                  analytics interface.
+                </p>
+
+                <ul
+                  class="project-tags"
+                  role="list"
+                  aria-label="Orbit technologies"
+                >
+                  <li>HTML</li>
+                  <li>CSS Grid</li>
+                  <li>SVG</li>
+                </ul>
+
+                <!-- Native disclosure: works without JavaScript. -->
+                <details class="project-details">
+                  <summary>About Orbit Analytics</summary>
+
+                  <div class="project-notes">
+                    <p>
+                      <strong>Challenge:</strong>
+                      Make dense information readable on small screens.
+                    </p>
+
+                    <p>
+                      <strong>Approach:</strong>
+                      Reflow metric cards with Grid and use a scalable chart
+                      illustration.
+                    </p>
+
+                    <p>
+                      <strong>Practice:</strong>
+                      Grid tracks, responsive images, and clear content
+                      hierarchy.
+                    </p>
+
+                    <p class="project-disclaimer">
+                      Illustrative concept; no live analytics service.
+                    </p>
+                  </div>
+                </details>
+              </div>
+            </article>
+
+            <!-- PROJECT 2 -->
+            <article class="panel project-card" aria-labelledby="folio-title">
+              <img
+                class="project-image"
+                src="assets/images/folio.svg"
+                alt="Folio portfolio concept with bold typography and a green geometric globe."
+                width="640"
+                height="360"
+                loading="lazy"
+              />
+
+              <div class="project-body">
+                <p class="project-category">PORTFOLIO</p>
+                <h3 id="folio-title">Folio Studio</h3>
+
+                <p class="project-description">
+                  A bold, minimal canvas for creative work. Designed to let the
+                  details speak.
+                </p>
+
+                <ul
+                  class="project-tags"
+                  role="list"
+                  aria-label="Folio technologies"
+                >
+                  <li>HTML</li>
+                  <li>Flexbox</li>
+                  <li>Typography</li>
+                </ul>
+
+                <details class="project-details">
+                  <summary>About Folio Studio</summary>
+
+                  <div class="project-notes">
+                    <p>
+                      <strong>Challenge:</strong>
+                      Balance expressive typography with readability.
+                    </p>
+
+                    <p>
+                      <strong>Approach:</strong>
+                      Use fluid headings, generous spacing, and a restrained
+                      palette.
+                    </p>
+
+                    <p>
+                      <strong>Practice:</strong>
+                      clamp(), spacing, and reusable visual styles.
+                    </p>
+
+                    <p class="project-disclaimer">
+                      Illustrative concept; no external portfolio linked.
+                    </p>
+                  </div>
+                </details>
+              </div>
+            </article>
+
+            <!-- PROJECT 3 -->
+            <article
+              class="panel project-card"
+              aria-labelledby="taskflow-title"
+            >
+              <img
+                class="project-image"
+                src="assets/images/taskflow.svg"
+                alt="Taskflow board concept with labeled To do, In progress, and Done columns."
+                width="640"
+                height="360"
+                loading="lazy"
+              />
+
+              <div class="project-body">
+                <p class="project-category">PRODUCTIVITY</p>
+                <h3 id="taskflow-title">Taskflow</h3>
+
+                <p class="project-description">
+                  A little more focus, a little less friction. A clean workspace
+                  for everyday tasks.
+                </p>
+
+                <ul
+                  class="project-tags"
+                  role="list"
+                  aria-label="Taskflow technologies"
+                >
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>Responsive</li>
+                </ul>
+
+                <details class="project-details">
+                  <summary>About Taskflow</summary>
+
+                  <div class="project-notes">
+                    <p>
+                      <strong>Challenge:</strong>
+                      Communicate task status without relying on color alone.
+                    </p>
+
+                    <p>
+                      <strong>Approach:</strong>
+                      Pair color with named columns and readable task labels.
+                    </p>
+
+                    <p>
+                      <strong>Practice:</strong>
+                      Semantic structure, contrast, and flexible layouts.
+                    </p>
+
+                    <p class="project-disclaimer">
+                      Illustrative concept; no task editing or storage.
+                    </p>
+                  </div>
+                </details>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- SKILLS AND ACTIVITY -->
+        <div class="skills-activity-grid">
+          <!-- SKILLS -->
+          <section
+            id="skills"
+            class="panel detail-panel"
+            aria-labelledby="skills-title"
+          >
+            <p class="eyebrow">MY TOOLKIT</p>
+            <h2 id="skills-title">Skills &amp; technologies</h2>
+
+            <p class="detail-intro">
+              The foundations I reach for, and the skills I keep growing.
+            </p>
+
+            <p id="skills-note" class="skills-note">
+              Illustrative self-assessments, not certifications.
+            </p>
+
+            <!-- Each label is connected to its meter through for/id. -->
+            <div class="skill-list">
+              <div class="skill-item">
+                <div class="skill-heading">
+                  <label for="html-skill">HTML &amp; semantic structure</label>
+                  <span aria-hidden="true">95%</span>
+                </div>
+
+                <meter
+                  id="html-skill"
+                  min="0"
+                  max="100"
+                  value="95"
+                  aria-describedby="skills-note"
+                >
+                  95%
+                </meter>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-heading">
+                  <label for="css-skill">CSS &amp; responsive layouts</label>
+                  <span aria-hidden="true">90%</span>
+                </div>
+
+                <meter
+                  id="css-skill"
+                  min="0"
+                  max="100"
+                  value="90"
+                  aria-describedby="skills-note"
+                >
+                  90%
+                </meter>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-heading">
+                  <label for="accessibility-skill">Accessibility</label>
+                  <span aria-hidden="true">80%</span>
+                </div>
+
+                <meter
+                  id="accessibility-skill"
+                  min="0"
+                  max="100"
+                  value="80"
+                  aria-describedby="skills-note"
+                >
+                  80%
+                </meter>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-heading">
+                  <label for="design-skill">UI design</label>
+                  <span aria-hidden="true">75%</span>
+                </div>
+
+                <meter
+                  id="design-skill"
+                  min="0"
+                  max="100"
+                  value="75"
+                  aria-describedby="skills-note"
+                >
+                  75%
+                </meter>
+              </div>
+            </div>
+
+            <div class="toolkit">
+              <h3>Also in my toolkit</h3>
+
+              <ul class="tool-tags" role="list">
+                <li>Git</li>
+                <li>Figma</li>
+                <li>VS Code</li>
+                <li>DevTools</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- ACTIVITY -->
+          <section
+            id="activity"
+            class="panel detail-panel"
+            aria-labelledby="activity-title"
+          >
+            <p class="eyebrow">SMALL STEPS, STEADY PROGRESS</p>
+            <h2 id="activity-title">Recent activity</h2>
+
+            <p class="detail-intro">
+              A few milestones from this illustrative workspace, newest first.
+            </p>
+
+            <!-- An ordered list communicates the sequence of events. -->
+            <ol class="activity-timeline" role="list">
+              <li class="activity-item">
+                <span class="activity-marker marker-purple" aria-hidden="true"
+                  >✓</span
+                >
+
+                <div class="activity-content">
+                  <h3>Shipped Orbit Analytics</h3>
+
+                  <p>Turned wireframes into a responsive dashboard concept.</p>
+
+                  <time datetime="2026-12-10">December 10, 2026</time>
+                </div>
+              </li>
+
+              <li class="activity-item">
+                <span class="activity-marker marker-green" aria-hidden="true"
+                  >✓</span
+                >
+
+                <div class="activity-content">
+                  <h3>Improved keyboard navigation</h3>
+
+                  <p>Refined focus styles and navigation in Folio Studio.</p>
+
+                  <time datetime="2026-12-08">December 8, 2026</time>
+                </div>
+              </li>
+
+              <li class="activity-item">
+                <span class="activity-marker marker-peach" aria-hidden="true"
+                  >✓</span
+                >
+
+                <div class="activity-content">
+                  <h3>Explored CSS Grid</h3>
+
+                  <p>
+                    Practiced flexible tracks, gaps, and responsive card
+                    layouts.
+                  </p>
+
+                  <time datetime="2026-12-05">December 5, 2026</time>
+                </div>
+              </li>
+            </ol>
+
+            <div class="learning-note">
+              <p class="eyebrow">CURRENTLY EXPLORING</p>
+              <p>Container queries &amp; CSS architecture</p>
+            </div>
+          </section>
+        </div>
+
+        <!-- CONTACT -->
+        <section
+          id="contact"
+          class="panel contact"
+          aria-labelledby="contact-title"
+        >
+          <div class="contact-copy">
+            <p class="eyebrow">LET'S MAKE SOMETHING GOOD</p>
+
+            <h2 id="contact-title">
+              Great things start with a
+              <span class="accent">hello.</span>
+            </h2>
+
+            <p class="contact-description">
+              Have an idea, a question, or an interesting challenge? Start a
+              conversation with a little context.
+            </p>
+
+            <div class="contact-note">
+              <h3>A practice space</h3>
+
+              <p id="contact-help">
+                This demo checks your entries in the browser. It does not
+                deliver a message or save your entries to a server. Use sample
+                details to try it.
+              </p>
+            </div>
+          </div>
+
+          <!--
+    This is intentionally a demo form.
+
+    No name attributes:
+    entered values are excluded from this local GET submission.
+
+    A real form needs field names, a POST endpoint,
+    and server-side validation.
+  -->
+          <form
+            class="contact-form"
+            action="#form-preview"
+            method="get"
+            aria-labelledby="contact-title"
+            aria-describedby="contact-help form-requirements"
+          >
+            <p id="form-requirements" class="form-requirements">
+              Fields marked “required” must be completed.
+            </p>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="contact-name">
+                  Your name <span>(required)</span>
+                </label>
+
+                <input
+                  id="contact-name"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Louise Rocard"
+                  required
+                  minlength="2"
+                  maxlength="80"
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="contact-email">
+                  Email address <span>(required)</span>
+                </label>
+
+                <input
+                  id="contact-email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="you@example.com"
+                  required
+                  maxlength="254"
+                />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-topic">
+                What’s on your mind? <span>(optional)</span>
+              </label>
+
+              <select id="contact-topic">
+                <option value="">Choose a topic</option>
+                <option value="collaboration">Project collaboration</option>
+                <option value="opportunity">Work opportunity</option>
+                <option value="hello">Just saying hello</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-message">
+                Your message <span>(required)</span>
+              </label>
+
+              <textarea
+                id="contact-message"
+                rows="5"
+                placeholder="Tell me a little about your idea…"
+                required
+                minlength="10"
+                maxlength="2000"
+                aria-describedby="message-help"
+              ></textarea>
+
+              <p id="message-help" class="field-help">
+                Use 10–2,000 characters. Sample text is fine.
+              </p>
+            </div>
+
+            <div class="form-actions">
+              <p>Practice only. No message delivery.</p>
+
+              <button class="button button-primary" type="submit">
+                Try the demo form
+              </button>
+            </div>
+          </form>
+
+          <!--
+    CSS :target reveals this anchor destination after submission.
+    This notice is not proof of message delivery.
+  -->
+          <div
+            id="form-preview"
+            class="form-notice"
+            tabindex="-1"
+            aria-labelledby="form-notice-title"
+          >
+            <h3 id="form-notice-title">Demo destination — no message sent</h3>
+
+            <p>
+              This is the form’s local destination. A working contact form needs
+              a server or form service to receive and process entries.
+            </p>
+
+            <a href="#contact">Back to the contact form</a>
+          </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+          <div>
+            <p class="footer-credit">© 2026 Louise Rocard · DevSpace</p>
+            <p>Fictional portfolio and illustrative projects.</p>
+          </div>
+
+          <p>Built with HTML, CSS &amp; a little care.</p>
+
+          <a class="footer-link" href="#overview"> Back to introduction </a>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
