@@ -1,40 +1,122 @@
-aside {
-  width: 40%;
-  padding-right: 0.5rem;
-  margin-right: 0.8rem;
-  float: left;
-  box-shadow: inset 5px 5px 5px 5px #29627e;
-  font-style: italic;
-  color: #29627e;
+/* Global styling */
+* {
+  box-sizing: border-box;
 }
 
-aside > figure {
-  margin: 0.8rem;
+body {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 35px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #202b36;
+  line-height: 1.75;
+  background-color: #ffffff;
 }
 
+/* NASA header */
 .nasa-header {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   text-align: center;
-  padding: 25px 0;
+  padding: 30px 0;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #d10b0b;
   gap: 12px;
 }
 
 .nasa-header h1 {
   margin: 0;
-  font-size: 36px;
+  font-size: 38px;
+  color: #0b3d91;
+  letter-spacing: 2px;
 }
 
 .nasa-header img {
   display: block;
-  width: 150px;
-  height: 150px;
+  width: 300x;
+  height: 300px;
   object-fit: contain;
 }
 
 .nasa-header strong {
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  color: #333f4d;
+}
+
+/* Paragraphs */
+p {
   font-size: 16px;
-  letter-spacing: 1px;
+  text-align: justify;
+  margin: 0 0 22px;
+}
+
+/* Aside styling */
+aside {
+  width: 360px;
+  max-width: 45%;
+  float: left;
+  margin: 8px 25px 20px 0;
+  padding: 12px;
+  background-color: #f4f8fc;
+  border: 1px solid #d9e5f0;
+  border-left: 5px solid #0b3d91;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 35, 80, 0.08);
+  color: #263b50;
+}
+
+aside figure {
+  margin: 0;
+}
+
+aside img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+
+aside figcaption {
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #40566d;
+  text-align: center;
+}
+
+/* Clear floating elements after the article */
+body::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+/* Responsive styling */
+@media (max-width: 650px) {
+  body {
+    padding: 15px;
+  }
+
+  aside {
+    float: none;
+    width: 100%;
+    max-width: 100%;
+    margin: 20px 0;
+  }
+
+  .nasa-header img {
+    width: 125px;
+    height: 125px;
+  }
+
+  .nasa-header strong {
+    font-size: 12px;
+  }
+
+  p {
+    text-align: left;
+  }
 }
