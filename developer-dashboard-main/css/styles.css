@@ -1822,6 +1822,7 @@ body {
   background: var(--bg-code-toolbar);
   border-color: var(--border-code);
   color: var(--text-code-toolbar);
+  border-radius: 12px;
 }
 
 .code-content {

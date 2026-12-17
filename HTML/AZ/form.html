@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Registration Form</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Student Registration</h1>
+        <p>Fill in your details to complete your registration.</p>
+      </header>
+
+      <form action="/register" method="POST">
+        <fieldset>
+          <legend>Personal Details</legend>
+
+          <p>
+            <label for="name">Full Name</label><br />
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="e.g. Alex Morgan"
+              autocomplete="name"
+              required
+            />
+          </p>
+
+          <p>
+            <label for="email">Email Address</label><br />
+            <input
+              type="email"
+              id="email"
+              name="collegeMail"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            />
+          </p>
+
+          <p>
+            <label for="dob">Date of Birth</label><br />
+            <input type="date" id="dob" name="dob" required />
+          </p>
+
+          <p>
+            <label for="age">Age (18–25)</label><br />
+            <input
+              type="number"
+              id="age"
+              name="age"
+              min="18"
+              max="25"
+              placeholder="Your age"
+            />
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Academic Details</legend>
+          <p>
+            <label for="branch">Branch of Study</label><br />
+            <select id="branch" name="branch" required>
+              <option value="" disabled selected>Select your branch</option>
+              <option value="cse">Computer Science</option>
+              <option value="it">Information Technology</option>
+              <option value="ece">Electronics &amp; Communication</option>
+            </select>
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Skills</legend>
+          <p>Select all that apply:</p>
+          <p>
+            <input type="checkbox" id="cpp" name="skills" value="cpp" />
+            <label for="cpp">C++</label><br />
+            <input type="checkbox" id="js" name="skills" value="js" />
+            <label for="js">JavaScript</label><br />
+            <input type="checkbox" id="python" name="skills" value="python" />
+            <label for="python">Python</label>
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>About You</legend>
+          <p>
+            <label for="about">Tell us a little about yourself</label><br />
+            <textarea
+              id="about"
+              name="about"
+              rows="5"
+              cols="40"
+              placeholder="Share your interests or goals..."
+            ></textarea>
+          </p>
+        </fieldset>
+
+        <p><button type="submit">Submit Registration</button></p>
+      </form>
+    </main>
+  </body>
+</html>

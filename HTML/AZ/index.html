@@ -5,6 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
     <link rel="stylesheet" href="styles.css" />
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [
+            ["$", "$"],
+            ["\\(", "\\)"],
+          ],
+        },
+      };
+    </script>
+
+    <script
+      id="MathJax-script"
+      async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+    ></script>
   </head>
   <body>
     <header class="nasa-header">
@@ -13,19 +29,21 @@
         src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRij-9wAZUR85Tktrgr1a32dc314qartidbFcH8mlVCvg&s=10"
         alt="NASA logo"
       />
+
       <strong>NATIONAL AERONAUTICS AND SPACE ADMINISTRATION</strong>
+      <button>Visit Site</button>
     </header>
 
     <p>
       During the 1960s, NASA expanded its space science and interplanetary probe
       program. The Mariner program served as its flagship, launching probes to
-      Venus, Mars, and Mercury throughout the decade.[17][18] The Jet Propulsion
-      Laboratory (JPL) became the lead NASA center for robotic interplanetary
-      exploration, facilitating significant discoveries about the inner planets.
-      Despite these early successes, Congress became hesitant to fund further
-      interplanetary missions, and NASA Administrator James Webb suspended all
-      future interplanetary probes to focus the agency's resources on the Apollo
-      program.[4]
+      Venus, Mars, and Mercury throughout the decade.<sup>[17][18] </sup>The Jet
+      Propulsion Laboratory (JPL) became the lead NASA center for robotic
+      interplanetary exploration, facilitating significant discoveries about the
+      inner planets. Despite these early successes, Congress became hesitant to
+      fund further interplanetary missions, and NASA Administrator James Webb
+      suspended all future interplanetary probes to focus the agency's resources
+      on the Apollo program.<sup>[4]</sup>
     </p>
     <p>
       Following the conclusion of Apollo, NASA resumed launching interplanetary
@@ -62,6 +80,10 @@
       STS-41-C mission conducted the world's first on-orbit satellite servicing
       operation when Challenger captured and repaired the malfunctioning Solar
       Maximum Mission satellite.
+      <em>
+        [ <strong>Tsiolkovsky rocket equation:</strong>
+        \(\Delta v = v_e \ln\left(\frac{m_0}{m_f}\right)\) ]
+      </em>
     </p>
     <p>
       The Space Shuttle could also retrieve malfunctioning satellites—like
@@ -96,5 +118,30 @@
       Hubble Space Telescope. The Space Shuttle program concluded entirely after
       the STS-135 resupply mission in 2011.
     </p>
+    <span
+      >he Soviet Union, the Russian Federation and the United States initiated
+      the Shuttle–Mir program.[34] The first Russian cosmonaut to fly on a
+      Shuttle participated in the STS-60 mission in 1994, and Discovery
+      performed a historic rendezvous—but did not dock—with the Russian space
+      station Mir during STS-63. This was followed by Atlantis's STS-71 mission,
+      achieving the Space Shuttle's long-intended goal of docking with a space
+      station to transfer supplies and personnel. The Shuttle–Mir program
+      continued until 1998, when an aging infrastructure and a series of orbital
+      accidents aboard the Russian station brought it to an end.[4] In 2003, a
+      second orbiter was lost when Columbia disintegrated upon reentry during
+      the STS-107 mission, resulting in the deaths of all seven astronauts.[35]
+      This tragedy marked the beginning of the end for the program, with
+      President George W. Bush directing that the Space Shuttle be retired upon
+      the completion of the ISS. The fleet returned to flight in 2006, executing
+      critical missions to assemble the ISS and perform a final servicing of the
+      Hubble Space Telescope. The Space Shuttle program concluded entirely after
+      the STS-135 resupply mission in 2011.</span
+    >
+    <iframe
+      src="https://eyes.nasa.gov/apps/solar-system/#/home"
+      width="600"
+      height="300"
+      title="spaceView"
+    ></iframe>
   </body>
 </html>
