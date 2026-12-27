@@ -1,0 +1,35 @@
+footer {
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-size: larger;
+  color: crimson;
+  background-color: aqua;
+  display: flex;
+}
+
+h2 {
+  color: red;
+}
+.actors {
+  color: darkblue;
+  font-style: italic;
+}
+#plot .heading {
+  color: blue;
+}
+#plot .main.section {
+  font-style: italic;
+}
+
+.title {
+  color: darkblue;
+  border: 6px solid red;
+  margin: 20px auto;
+  padding: 10px 25px;
+  border-radius: 10px;
+  text-align: center;
+  background-color: rgb(238, 210, 4);
+  width: fit-content;
+  box-shadow: rgb(38, 57, 77) 0px 20px 30px -10px;
+  cursor: pointer;
+  opacity: 0.5;
+}
